@@ -17,7 +17,7 @@ const meditationSessions = [
     icon: Waves,
     audioText: "במדיטציה זו, נתמקד בנשימה שלנו. נשים לב לאוויר שנכנס ויוצא, ונאפשר למחשבות לחלוף מבלי להיאחז בהן. מצאו תנוחה נוחה והתחילו...",
     image: "https://placehold.co/1280x720.png",
-    imageHint: "meditation illustration"
+    imageHint: "calm meditation illustration"
   },
   {
     id: "better-sleep",
@@ -37,7 +37,7 @@ const meditationSessions = [
     icon: Star,
     audioText: "נעבור במסע דרך הגוף שלנו. נתחיל מכפות הרגליים, ונשים לב לכל תחושה, מבלי לשפוט. נאפשר לכל אזור להירגע ולהשתחרר.",
     image: "https://placehold.co/1280x720.png",
-    imageHint: "serene landscape illustration"
+    imageHint: "serene body scan"
   },
   {
     id: "loving-kindness",
@@ -57,7 +57,7 @@ const meditationSessions = [
     icon: Sun,
     audioText: "בואו ניקח רגע לחשוב על שלושה דברים שאנחנו מודים עליהם היום. זה יכול להיות כל דבר. הרגישו את תחושת התודה ממלאה אתכם.",
     image: "https://placehold.co/1280x720.png",
-    imageHint: "sunrise illustration"
+    imageHint: "warm sunrise illustration"
   },
 ];
 
