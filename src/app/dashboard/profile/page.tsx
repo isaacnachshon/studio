@@ -16,7 +16,7 @@ export default function ProfilePage() {
           <div className="flex flex-col md:flex-row items-center gap-6 text-center md:text-right">
             <div className="relative">
                 <Avatar className="h-24 w-24 border-4 border-primary/20">
-                  <AvatarImage src="https://placehold.co/100x100.png" alt="User avatar" data-ai-hint="person face" />
+                  <AvatarImage src="https://placehold.co/100x100/FFB6C1/333333.png" alt="User avatar" data-ai-hint="person face" />
                   <AvatarFallback>YC</AvatarFallback>
                 </Avatar>
                 <Button variant="outline" size="icon" className="absolute -bottom-2 -right-2 rounded-full bg-background hover:bg-muted">

@@ -96,7 +96,7 @@ export function AppHeader() {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                 <Avatar className="h-8 w-8">
-                  <AvatarImage src="https://placehold.co/100x100.png" alt="User avatar" data-ai-hint="person face" />
+                  <AvatarImage src="https://placehold.co/100x100/FFB6C1/333333.png" alt="User avatar" data-ai-hint="person face" />
                   <AvatarFallback>YN</AvatarFallback>
                 </Avatar>
               </Button>

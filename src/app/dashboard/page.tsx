@@ -59,12 +59,12 @@ const featureCards = [
 ];
 
 const availableUsers = [
-    { name: "דניאל", avatar: "https://placehold.co/40x40.png" },
-    { name: "איתן", avatar: "https://placehold.co/40x40.png" },
-    { name: "מיכל", avatar: "https://placehold.co/40x40.png" },
-    { name: "אנונימי", avatar: "https://placehold.co/40x40.png" },
-    { name: "רוני", avatar: "https://placehold.co/40x40.png" },
-    { name: "יוסי", avatar: "https://placehold.co/40x40.png" },
+    { name: "דניאל", avatar: "https://placehold.co/40x40/E6E6FA/333333.png" },
+    { name: "איתן", avatar: "https://placehold.co/40x40/F0E68C/333333.png" },
+    { name: "מיכל", avatar: "https://placehold.co/40x40/ADD8E6/333333.png" },
+    { name: "אנונימי", avatar: "https://placehold.co/40x40/D3D3D3/333333.png" },
+    { name: "רוני", avatar: "https://placehold.co/40x40/90EE90/333333.png" },
+    { name: "יוסי", avatar: "https://placehold.co/40x40/FFB6C1/333333.png" },
 ];
 
 const ageGroupRooms = [

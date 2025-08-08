@@ -18,9 +18,9 @@ interface Message {
 }
 
 const initialMessages: Message[] = [
-    { user: "איתן", avatar: "https://placehold.co/40x40.png", text: "היי חברים, יום קצת קשה עובר עליי. שמח שיש את המקום הזה.", time: "10:30", isMe: false },
-    { user: "דניאל", avatar: "https://placehold.co/40x40.png", text: "כולנו פה אחד בשביל השני. תרגיש חופשי לשתף.", time: "10:32", isMe: false },
-    { user: "אנונימי", avatar: "https://placehold.co/40x40.png", text: "לפעמים רק לכתוב את זה עוזר.", time: "10:35", isMe: false },
+    { user: "איתן", avatar: "https://placehold.co/40x40/F0E68C/333333.png", text: "היי חברים, יום קצת קשה עובר עליי. שמח שיש את המקום הזה.", time: "10:30", isMe: false },
+    { user: "דניאל", avatar: "https://placehold.co/40x40/E6E6FA/333333.png", text: "כולנו פה אחד בשביל השני. תרגיש חופשי לשתף.", time: "10:32", isMe: false },
+    { user: "אנונימי", avatar: "https://placehold.co/40x40/D3D3D3/333333.png", text: "לפעמים רק לכתוב את זה עוזר.", time: "10:35", isMe: false },
 ];
 
 export default function ChatPage() {
@@ -33,7 +33,7 @@ export default function ChatPage() {
 
         const newMessage: Message = {
             user: "אתה",
-            avatar: "https://placehold.co/40x40.png",
+            avatar: "https://placehold.co/40x40/FFB6C1/333333.png",
             text: inputValue,
             time: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }),
             isMe: true,
@@ -77,7 +77,7 @@ export default function ChatPage() {
                         {messages.map((msg, index) => (
                             <div key={index} className={`flex items-end gap-3 ${msg.isMe ? 'flex-row-reverse' : ''}`}>
                                 <Avatar>
-                                    <AvatarImage src={msg.isMe ? "https://placehold.co/40x40.png" : msg.avatar} data-ai-hint="person face" />
+                                    <AvatarImage src={msg.avatar} data-ai-hint="person face" />
                                     <AvatarFallback>{msg.user.substring(0, 2)}</AvatarFallback>
                                 </Avatar>
                                 <div className={`max-w-xs md:max-w-md p-3 rounded-lg ${msg.isMe ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
