@@ -33,7 +33,7 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LoginPage() {
   return (
     <main className="flex min-h-screen w-full items-center justify-center bg-background p-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://placehold.co/1920x1080.png')] bg-cover bg-center opacity-20" data-ai-hint="calm nature"></div>
+        <div className="absolute inset-0 bg-[url('https://placehold.co/1920x1080.png')] bg-cover bg-center opacity-20" data-ai-hint="calm illustration"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
         
         <Card className="w-full max-w-md z-10 shadow-2xl bg-card/80 backdrop-blur-sm">

@@ -227,14 +227,17 @@ export default function BreathingPage() {
   return (
     <div className="container mx-auto p-4 md:p-8">
       {audioUrl && <audio ref={audioRef} src={audioUrl} onEnded={() => setCurrentPlayingId(null)} />}
-      <div className="text-center mb-10">
-          <div className="mx-auto bg-primary/10 rounded-full p-3 w-fit mb-4 border border-primary/20">
-            <Wind className="h-10 w-10 text-primary" />
-          </div>
-          <h1 className="font-headline text-4xl font-bold">תרגילי נשימה מודרכת</h1>
-          <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
-            נשימה היא כלי עוצמתי להרגעת הגוף והנפש. בחרו תרגיל והתחילו את המסע לשקט הפנימי.
-          </p>
+       <div className="relative text-center mb-10 rounded-lg overflow-hidden">
+            <img src="https://placehold.co/1280x300.png" alt="Breathing exercise illustration" className="absolute inset-0 w-full h-full object-cover opacity-30" data-ai-hint="breathing illustration" />
+            <div className="relative p-8 md:p-12">
+                <div className="mx-auto bg-primary/10 rounded-full p-3 w-fit mb-4 border border-primary/20">
+                    <Wind className="h-10 w-10 text-primary" />
+                </div>
+                <h1 className="font-headline text-4xl font-bold">תרגילי נשימה מודרכת</h1>
+                <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
+                    נשימה היא כלי עוצמתי להרגעת הגוף והנפש. בחרו תרגיל והתחילו את המסע לשקט הפנימי.
+                </p>
+            </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
