@@ -17,7 +17,7 @@ const meditationSessions = [
     icon: Waves,
     audioText: "במדיטציה זו, נתמקד בנשימה שלנו. נשים לב לאוויר שנכנס ויוצא, ונאפשר למחשבות לחלוף מבלי להיאחז בהן. מצאו תנוחה נוחה והתחילו...",
     image: "https://placehold.co/1280x720.png",
-    imageHint: "calm water"
+    imageHint: "zen stones"
   },
   {
     id: "better-sleep",
@@ -27,7 +27,7 @@ const meditationSessions = [
     icon: Moon,
     audioText: "הגיע הזמן לנוח. שחררו את כל מה שהיה היום. נרפה את הגוף, איבר אחר איבר, ונאפשר לעצמנו לשקוע אל תוך שינה שלווה ומרפאת.",
     image: "https://placehold.co/1280x720.png",
-    imageHint: "night sky"
+    imageHint: "peaceful night"
   },
   {
     id: "body-scan",
@@ -37,7 +37,7 @@ const meditationSessions = [
     icon: Star,
     audioText: "נעבור במסע דרך הגוף שלנו. נתחיל מכפות הרגליים, ונשים לב לכל תחושה, מבלי לשפוט. נאפשר לכל אזור להירגע ולהשתחרר.",
     image: "https://placehold.co/1280x720.png",
-    imageHint: "serene forest"
+    imageHint: "serene landscape"
   },
   {
     id: "loving-kindness",
@@ -47,7 +47,7 @@ const meditationSessions = [
     icon: Heart,
     audioText: "נחזור על משפטים של טוב לב. מי יתן ואהיה מאושר. מי יתן ואהיה בריא. מי יתן ואהיה בטוח. נשלח את האיחולים האלו גם לאחרים.",
     image: "https://placehold.co/1280x720.png",
-    imageHint: "sunlight heart"
+    imageHint: "glowing heart"
   },
   {
     id: "gratitude",
@@ -57,7 +57,7 @@ const meditationSessions = [
     icon: Sun,
     audioText: "בואו ניקח רגע לחשוב על שלושה דברים שאנחנו מודים עליהם היום. זה יכול להיות כל דבר. הרגישו את תחושת התודה ממלאה אתכם.",
     image: "https://placehold.co/1280x720.png",
-    imageHint: "sunrise field"
+    imageHint: "beautiful sunrise"
   },
 ];
 
@@ -93,7 +93,7 @@ export default function MeditationPage() {
     setAudioUrl(null);
     try {
       const result = await textToSpeech(text);
-      if (result.media) {
+      if (result?.media) {
         setAudioUrl(result.media);
       }
     } catch (error) {
