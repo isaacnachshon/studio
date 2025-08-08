@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'אחים בסדר',
+  title: 'דבר איתי אחי',
   description: 'אפליקציה לתמיכה בחיילים משוחררים',
 };
 

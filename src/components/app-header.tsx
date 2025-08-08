@@ -64,7 +64,7 @@ export function AppHeader() {
         <div className="mr-4 hidden md:flex">
           <Link href="/dashboard" className="mr-6 flex items-center space-x-2">
             <HeartHandshake className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block">אחים בסדר</span>
+            <span className="hidden font-bold sm:inline-block">דבר איתי אחי</span>
           </Link>
           <div className="hidden md:flex">
             <NavLinks />
@@ -82,7 +82,7 @@ export function AppHeader() {
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <Link href="/dashboard" className="mb-8 flex items-center gap-2">
                 <HeartHandshake className="h-6 w-6 text-primary" />
-                <span className="font-bold">אחים בסדר</span>
+                <span className="font-bold">דבר איתי אחי</span>
               </Link>
               <NavLinks className="flex-col items-start gap-6 text-lg" />
             </SheetContent>
