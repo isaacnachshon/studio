@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Wind, Play, Pause, RotateCcw, Zap, HeartPulse, Brain, Leaf, Award, Shield, Sun, Moon, Coffee, Anchor } from "lucide-react";
+import { Wind, Play, Pause, RotateCcw, Zap, HeartPulse, Brain, Leaf, Award, Shield, Sun, Moon, Coffee, Anchor, Volume2, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { textToSpeech } from "@/ai/flows/tts-flow";
 
 const breathingExercises = [
   {
@@ -132,6 +133,11 @@ export default function BreathingPage() {
   const [selectedExercise, setSelectedExercise] = useState(breathingExercises[0]);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [countdown, setCountdown] = useState(selectedExercise.steps[0].duration);
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
+  const [currentPlayingId, setCurrentPlayingId] = useState<string | null>(null);
+  
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     setIsClient(true);
@@ -154,6 +160,41 @@ export default function BreathingPage() {
     }
     return () => clearInterval(timer);
   }, [isActive, currentStepIndex, selectedExercise]);
+
+  useEffect(() => {
+    if (audioUrl && audioRef.current) {
+      audioRef.current.play().catch(e => console.error("Error playing audio:", e));
+    }
+  }, [audioUrl]);
+
+  const handlePlayAudio = async (exerciseId: string, text: string) => {
+    if (currentPlayingId === exerciseId && audioRef.current) {
+      if (!audioRef.current.paused) {
+        audioRef.current.pause();
+        setCurrentPlayingId(null);
+        return;
+      } else {
+        audioRef.current.play().catch(e => console.error("Error playing audio:", e));
+        setCurrentPlayingId(exerciseId);
+        return;
+      }
+    }
+
+    setCurrentPlayingId(exerciseId);
+    setIsGeneratingAudio(true);
+    setAudioUrl(null);
+    try {
+      const result = await textToSpeech(text);
+      if (result.media) {
+        setAudioUrl(result.media);
+      }
+    } catch (error) {
+      console.error("Failed to generate audio", error);
+    } finally {
+      setIsGeneratingAudio(false);
+    }
+  };
+
 
   const handleSelectExercise = (exercise: typeof breathingExercises[0]) => {
     setSelectedExercise(exercise);
@@ -185,6 +226,7 @@ export default function BreathingPage() {
 
   return (
     <div className="container mx-auto p-4 md:p-8">
+      {audioUrl && <audio ref={audioRef} src={audioUrl} onEnded={() => setCurrentPlayingId(null)} />}
       <div className="text-center mb-10">
           <div className="mx-auto bg-primary/10 rounded-full p-3 w-fit mb-4 border border-primary/20">
             <Wind className="h-10 w-10 text-primary" />
@@ -244,6 +286,8 @@ export default function BreathingPage() {
             }}>
                 {breathingExercises.map((exercise) => {
                     const Icon = exercise.icon;
+                    const isPlaying = currentPlayingId === exercise.id;
+                    const isLoading = isGeneratingAudio && currentPlayingId === exercise.id;
                     return (
                         <AccordionItem value={exercise.id} key={exercise.id}>
                         <AccordionTrigger className="text-lg font-semibold hover:no-underline">
@@ -253,7 +297,25 @@ export default function BreathingPage() {
                             </div>
                         </AccordionTrigger>
                         <AccordionContent className="p-4 bg-muted/50 rounded-md">
-                            <p className="mb-4">{exercise.explanation}</p>
+                            <div className="flex items-start gap-3">
+                              <p className="flex-1 mb-4">{exercise.explanation}</p>
+                              <Button
+                                size="icon"
+                                variant="ghost"
+                                onClick={() => handlePlayAudio(exercise.id, exercise.explanation)}
+                                disabled={isLoading}
+                                className="shrink-0"
+                              >
+                                {isLoading ? (
+                                  <LoaderCircle className="h-5 w-5 animate-spin" />
+                                ) : isPlaying && audioRef.current && !audioRef.current.paused ? (
+                                    <Pause className="h-5 w-5" />
+                                ) : (
+                                  <Volume2 className="h-5 w-5 text-primary" />
+                                )}
+                                <span className="sr-only">נגן הסבר</span>
+                              </Button>
+                            </div>
                             <h4 className="font-bold mb-2">יתרונות התרגיל:</h4>
                             <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground mb-4">
                                 {exercise.benefits.map((benefit, i) => <li key={i}>{benefit}</li>)}
