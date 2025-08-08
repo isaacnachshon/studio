@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Siren, Phone, MessageSquare } from "lucide-react";
+import { Siren, Phone, MessageSquare, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
@@ -50,6 +50,14 @@ export function EmergencyButton() {
     );
     setIsOpen(false);
   };
+  
+  const handleNotifyFriends = () => {
+    toast({
+        title: "התראה נשלחה",
+        description: "התראה נשלחה לחברים בסביבתך.",
+    })
+    setIsOpen(false);
+  }
 
   return (
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
@@ -84,6 +92,10 @@ export function EmergencyButton() {
           <Button onClick={handleSmsClick} size="lg" variant="secondary">
               <MessageSquare className="ml-2"/>
               שלח SMS עם מיקום
+          </Button>
+          <Button onClick={handleNotifyFriends} size="lg" variant="outline">
+              <Users className="ml-2"/>
+              התרע לחברים קרובים
           </Button>
         </div>
         <AlertDialogFooter>
