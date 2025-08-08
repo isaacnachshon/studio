@@ -117,22 +117,22 @@ export default function MeditationPage() {
       </div>
 
       <Card className="w-full max-w-4xl mx-auto shadow-xl mb-12">
+        <CardContent className="p-0">
+          <div className="aspect-video bg-muted rounded-t-lg flex flex-col items-center justify-center relative overflow-hidden">
+             <img src={selectedSession.image} alt={selectedSession.title} className="absolute inset-0 w-full h-full object-cover" data-ai-hint={selectedSession.imageHint} />
+             <div className="absolute inset-0 bg-black/40"></div>
+             <div className="z-10 text-center text-white p-4 flex flex-col items-center">
+                <PlayCircle className="h-24 w-24 mb-4 cursor-pointer hover:scale-110 transition-transform"/>
+                <p className="text-lg font-semibold">התחל מדיטציה</p>
+             </div>
+          </div>
+        </CardContent>
         <CardHeader className="text-center">
           <CardTitle className="font-headline text-3xl">{selectedSession.title}</CardTitle>
           <CardDescription>
             {selectedSession.duration} | {selectedSession.description}
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="aspect-video bg-muted rounded-t-lg flex flex-col items-center justify-center relative overflow-hidden">
-             <img src={selectedSession.image} alt={selectedSession.title} className="absolute inset-0 w-full h-full object-cover opacity-50" data-ai-hint={selectedSession.imageHint} />
-             <div className="absolute inset-0 bg-black/30"></div>
-             <div className="z-10 text-center text-white p-4">
-                <PlayCircle className="h-24 w-24 mb-4 cursor-pointer hover:scale-110 transition-transform"/>
-                <p className="text-lg font-semibold">לחץ כאן כדי להתחיל את המדיטציה</p>
-             </div>
-          </div>
-        </CardContent>
          <CardFooter className="p-4 bg-muted/50 flex items-center justify-between">
             <p className="text-sm text-muted-foreground">האזינו להסבר קצר על התרגול:</p>
             <Button
