@@ -12,7 +12,8 @@ import {
   PersonStanding,
   MessagesSquare,
   HelpCircle,
-  LayoutDashboard
+  LayoutDashboard,
+  ShieldQuestion
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,6 +34,7 @@ const navLinks = [
   { href: "/dashboard/meditation", label: "מדיטציה", icon: BrainCircuit },
   { href: "/dashboard/yoga", label: "יוגה", icon: PersonStanding },
   { href: "/dashboard/chat", label: "שיחה פתוחה", icon: MessagesSquare },
+  { href: "/dashboard/rights", label: "זכויות ומידע", icon: ShieldQuestion },
   { href: "/dashboard/support", label: "תמיכה בחרדה", icon: HelpCircle },
 ];
 

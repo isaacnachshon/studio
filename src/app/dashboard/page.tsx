@@ -9,6 +9,7 @@ import {
   Users,
   MessageCircle,
   Hash,
+  ShieldQuestion,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,6 +42,12 @@ const featureCards = [
     description: "שחרר מתחים פיזיים ונפשיים.",
     href: "/dashboard/yoga",
     icon: PersonStanding,
+  },
+  {
+    title: "זכויות ומידע",
+    description: "סיוע ומידע על זכויות נכי צה\"ל.",
+    href: "/dashboard/rights",
+    icon: ShieldQuestion,
   },
   {
     title: "כלים לחרדה",
