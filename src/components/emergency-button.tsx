@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Siren } from "lucide-react";
+import { Siren, Phone, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -20,7 +19,7 @@ export function EmergencyButton() {
   const [isOpen, setIsOpen] = useState(false);
   const { toast } = useToast();
 
-  const handleEmergencyClick = () => {
+  const handleSmsClick = () => {
     if (!navigator.geolocation) {
       toast({
         variant: "destructive",
@@ -33,11 +32,11 @@ export function EmergencyButton() {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
-        console.log(`Emergency location: ${latitude}, ${longitude}`);
-        toast({
-          title: "מיקום נשלח",
-          description: "מיקומך נשלח לגורמי הסיוע. עזרה בדרך.",
-        });
+        const message = `אני זקוק/ה לעזרה דחופה. זה המיקום שלי: http://www.google.com/maps/place/${latitude},${longitude}`;
+        // The sms: protocol doesn't support a predefined recipient on all platforms, 
+        // so we leave it empty for the user to fill.
+        const smsUri = `sms:?body=${encodeURIComponent(message)}`;
+        window.location.href = smsUri;
       },
       (error) => {
         console.error("Error getting location:", error);
@@ -46,7 +45,8 @@ export function EmergencyButton() {
           title: "שגיאת מיקום",
           description: "לא ניתן היה לקבל את מיקומך. בדוק הרשאות.",
         });
-      }
+      },
+      { enableHighAccuracy: true }
     );
     setIsOpen(false);
   };
@@ -69,20 +69,25 @@ export function EmergencyButton() {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>האם אתה בטוח?</AlertDialogTitle>
+          <AlertDialogTitle>מצב חירום</AlertDialogTitle>
           <AlertDialogDescription>
-            פעולה זו תשלח את מיקומך הנוכחי באופן מיידי לאנשי קשר וקבוצות תמיכה
-            לצורך קבלת עזרה. השתמש רק במצב חירום אמיתי.
+            בחר את הפעולה הרצויה. במקרה של סכנה מיידית, תמיד מומלץ לחייג 100 למשטרה.
           </AlertDialogDescription>
         </AlertDialogHeader>
+        <div className="flex flex-col gap-4 py-4">
+          <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
+              <a href="tel:100">
+                  <Phone className="ml-2"/>
+                  חייג 100 למשטרה
+              </a>
+          </Button>
+          <Button onClick={handleSmsClick} size="lg" variant="secondary">
+              <MessageSquare className="ml-2"/>
+              שלח SMS עם מיקום
+          </Button>
+        </div>
         <AlertDialogFooter>
           <AlertDialogCancel>ביטול</AlertDialogCancel>
-          <AlertDialogAction
-            onClick={handleEmergencyClick}
-            className="bg-destructive hover:bg-destructive/90"
-          >
-            כן, שלח מיקום
-          </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
