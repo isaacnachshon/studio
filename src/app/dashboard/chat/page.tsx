@@ -27,6 +27,11 @@ export default function ChatPage() {
     const [messages, setMessages] = useState<Message[]>(initialMessages);
     const [inputValue, setInputValue] = useState("");
     const scrollAreaRef = useRef<HTMLDivElement>(null);
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
 
     const handleSendMessage = () => {
         if (inputValue.trim() === "") return;
@@ -60,6 +65,10 @@ export default function ChatPage() {
             }
         }
     }, [messages]);
+
+    if (!isClient) {
+        return null; // or a loading skeleton
+    }
 
     return (
         <div className="container mx-auto p-4 md:p-8 flex items-center justify-center min-h-[calc(100vh-8rem)]">
