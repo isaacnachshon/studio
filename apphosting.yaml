@@ -1,9 +1,9 @@
 # Settings to manage and configure a Firebase App Hosting backend.
 # https://firebase.google.com/docs/app-hosting/configure
 backend:
-runConfig:
-  minInstances: 0
-build:
-  - npm install
-  - npm run build
-start: npm run start
+  runConfig:
+    minInstances: 0
+  build:
+    - npm install
+    - npm run build
+  start: npm run start
