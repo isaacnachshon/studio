@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { HeartHandshake } from 'lucide-react';
+import { LogoIcon } from '@/components/logo-icon';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -39,7 +39,7 @@ export default function LoginPage() {
         <Card className="w-full max-w-md z-10 shadow-2xl bg-card/80 backdrop-blur-sm">
             <CardHeader className="text-center">
                 <div className="mx-auto bg-primary/10 rounded-full p-3 w-fit mb-4 border border-primary/20">
-                    <HeartHandshake className="h-12 w-12 text-primary"/>
+                    <LogoIcon className="h-12 w-12 text-primary"/>
                 </div>
                 <CardTitle className="font-headline text-3xl">ברוכים הבאים לדבר איתי אחי</CardTitle>
                 <CardDescription>מקום רגוע ובטוח לחברים, לתמיכה ושיתוף.</CardDescription>

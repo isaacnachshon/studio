@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  HeartHandshake,
   UserCircle,
   LogOut,
   Menu,
@@ -27,6 +26,7 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { LogoIcon } from "./logo-icon";
 
 const navLinks = [
   { href: "/dashboard", label: "מסך הבית", icon: LayoutDashboard },
@@ -65,7 +65,7 @@ export function AppHeader() {
       <div className="container flex h-16 items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/dashboard" className="mr-6 flex items-center space-x-2">
-            <HeartHandshake className="h-6 w-6 text-primary" />
+            <LogoIcon className="h-6 w-6 text-primary" />
             <span className="hidden font-bold sm:inline-block">דבר איתי אחי</span>
           </Link>
           <div className="hidden md:flex">
@@ -83,7 +83,7 @@ export function AppHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <Link href="/dashboard" className="mb-8 flex items-center gap-2">
-                <HeartHandshake className="h-6 w-6 text-primary" />
+                <LogoIcon className="h-6 w-6 text-primary" />
                 <span className="font-bold">דבר איתי אחי</span>
               </Link>
               <NavLinks className="flex-col items-start gap-6 text-lg" />
