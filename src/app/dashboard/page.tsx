@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -45,7 +46,7 @@ const featureCards = [
   },
   {
     title: "זכויות ומידע",
-    description: "סיוע ומידע על זכויות נכי צה\"ל.",
+    description: 'סיוע ומידע על זכויות נכי צה"ל.',
     href: "/dashboard/rights",
     icon: ShieldQuestion,
   },
