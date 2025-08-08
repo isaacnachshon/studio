@@ -106,52 +106,47 @@ export default function MeditationPage() {
   return (
     <div className="container mx-auto p-4 md:p-8">
       {audioUrl && <audio ref={audioRef} src={audioUrl} onEnded={() => setCurrentPlayingId(null)} />}
-      <div className="text-center mb-10">
-        <div className="mx-auto bg-primary/10 rounded-full p-3 w-fit mb-4 border border-primary/20">
-          <BrainCircuit className="h-10 w-10 text-primary" />
-        </div>
-        <h1 className="font-headline text-4xl font-bold">מדיטציה מודרכת</h1>
-        <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
-          מצאו את השקט הפנימי שלכם. בחרו מדיטציה, עצמו עיניים והתחברו לרגע.
-        </p>
-      </div>
-
-      <Card className="w-full max-w-4xl mx-auto shadow-xl mb-12">
-        <CardContent className="p-0">
-          <div className="aspect-video bg-muted rounded-t-lg flex flex-col items-center justify-center relative overflow-hidden">
-             <img src={selectedSession.image} alt={selectedSession.title} className="absolute inset-0 w-full h-full object-cover" data-ai-hint={selectedSession.imageHint} />
-             <div className="absolute inset-0 bg-black/40"></div>
-             <div className="z-10 text-center text-white p-4 flex flex-col items-center">
-                <PlayCircle className="h-24 w-24 mb-4 cursor-pointer hover:scale-110 transition-transform"/>
-                <p className="text-lg font-semibold">התחל מדיטציה</p>
+      
+      <Card className="w-full max-w-5xl mx-auto shadow-xl mb-12 overflow-hidden">
+        <div className="relative aspect-video md:aspect-[2.4/1]">
+            <img src={selectedSession.image} alt={selectedSession.title} className="absolute inset-0 w-full h-full object-cover" data-ai-hint={selectedSession.imageHint} />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div className="absolute bottom-0 left-0 p-8 text-white">
+                <div className="mx-auto bg-white/10 rounded-full p-3 w-fit mb-4 border border-white/20">
+                    <BrainCircuit className="h-10 w-10 text-white" />
+                </div>
+                <h1 className="font-headline text-4xl md:text-5xl font-bold">{selectedSession.title}</h1>
+                <p className="text-white/80 mt-2 max-w-2xl text-lg">
+                    {selectedSession.description}
+                </p>
+            </div>
+             <div className="absolute top-6 right-6 z-10 p-4 bg-black/30 backdrop-blur-sm rounded-lg flex items-center gap-4">
+                <Button
+                    size="icon"
+                    variant="ghost"
+                    className="text-white hover:bg-white/20 hover:text-white"
+                    onClick={() => handlePlayAudio(selectedSession.id, selectedSession.audioText)}
+                    disabled={isGeneratingAudio && currentPlayingId === selectedSession.id}
+                    
+                  >
+                    {isGeneratingAudio && currentPlayingId === selectedSession.id ? (
+                      <LoaderCircle className="h-6 w-6 animate-spin" />
+                    ) : currentPlayingId === selectedSession.id && audioRef.current && !audioRef.current.paused ? (
+                        <Pause className="h-6 w-6" />
+                    ) : (
+                      <Volume2 className="h-6 w-6" />
+                    )}
+                    <span className="sr-only">נגן הסבר</span>
+                </Button>
+                <div className="text-right">
+                    <p className="font-bold text-lg">התחל תרגול</p>
+                    <p className="text-sm text-white/80">{selectedSession.duration}</p>
+                </div>
+                <Button size="icon" className="h-14 w-14 rounded-full bg-primary hover:bg-primary/90">
+                    <PlayCircle className="h-8 w-8"/>
+                </Button>
              </div>
-          </div>
-        </CardContent>
-        <CardHeader className="text-center">
-          <CardTitle className="font-headline text-3xl">{selectedSession.title}</CardTitle>
-          <CardDescription>
-            {selectedSession.duration} | {selectedSession.description}
-          </CardDescription>
-        </CardHeader>
-         <CardFooter className="p-4 bg-muted/50 flex items-center justify-between">
-            <p className="text-sm text-muted-foreground">האזינו להסבר קצר על התרגול:</p>
-            <Button
-                size="icon"
-                variant="ghost"
-                onClick={() => handlePlayAudio(selectedSession.id, selectedSession.audioText)}
-                disabled={isGeneratingAudio && currentPlayingId === selectedSession.id}
-                className="shrink-0"
-              >
-                {isGeneratingAudio && currentPlayingId === selectedSession.id ? (
-                  <LoaderCircle className="h-5 w-5 animate-spin" />
-                ) : currentPlayingId === selectedSession.id && audioRef.current && !audioRef.current.paused ? (
-                    <Pause className="h-5 w-5" />
-                ) : (
-                  <Volume2 className="h-5 w-5 text-primary" />
-                )}
-                <span className="sr-only">נגן הסבר</span>
-              </Button>
-         </CardFooter>
+        </div>
       </Card>
       
       <div>
@@ -159,11 +154,9 @@ export default function MeditationPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {meditationSessions.map((session) => {
                  const isSelected = selectedSession.id === session.id;
-                 const isPlaying = currentPlayingId === session.id;
-                 const isLoading = isGeneratingAudio && currentPlayingId === session.id;
-
+                 
                 return (
-                    <Card key={session.id} className={cn("shadow-lg flex flex-col hover:shadow-xl transition-shadow", isSelected && "border-primary")}>
+                    <Card key={session.id} className={cn("shadow-lg flex flex-col hover:shadow-xl transition-shadow cursor-pointer", isSelected && "ring-2 ring-primary")} onClick={() => setSelectedSession(session)}>
                         <CardHeader className="flex-row items-center gap-4 pb-4">
                         <div className="p-3 rounded-full bg-primary/10">
                             <session.icon className="h-6 w-6 text-primary" />
@@ -173,9 +166,9 @@ export default function MeditationPage() {
                         <CardContent className="flex-1">
                             <p className="text-muted-foreground text-sm">{session.description}</p>
                         </CardContent>
-                        <CardFooter className="flex justify-between items-center">
+                        <CardFooter className="flex justify-between items-center bg-muted/50 p-3">
                             <span className="text-sm font-semibold text-primary">{session.duration}</span>
-                             <Button onClick={() => setSelectedSession(session)} size="sm" variant={isSelected ? "default" : "outline"}>
+                             <Button size="sm" variant={isSelected ? "default" : "outline"}>
                                 {isSelected ? 'נבחר' : 'בחר מדיטציה'}
                             </Button>
                         </CardFooter>
