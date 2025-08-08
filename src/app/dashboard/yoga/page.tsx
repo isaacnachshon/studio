@@ -11,28 +11,28 @@ const yogaPoses = [
         name: "תנוחת הילד (Balasana)", 
         description: "תנוחה מרגיעה שמותחת בעדינות את הגב התחתון, הירכיים והקרסוליים, ומרגיעה את המוח.",
         image: "https://placehold.co/600x400.png",
-        imageHint: "childs pose illustration",
+        imageHint: "calm yoga illustration",
         videoUrl: "#"
     },
     { 
         name: "תנוחת חתול-פרה (Marjaryasana-Bitilasana)", 
         description: "תנועה דינמית המסנכרנת נשימה ותנועה, משחררת מתח מהגב ומעמוד השדרה.",
         image: "https://placehold.co/600x400.png",
-        imageHint: "cat cow illustration",
+        imageHint: "calm yoga illustration",
         videoUrl: "#"
     },
     { 
         name: "כלב מביט מטה (Adho Mukha Svanasana)", 
         description: "מתיחה לכל הגוף שממריצה, מרגיעה את מערכת העצבים ומשחררת לחץ מהכתפיים.",
         image: "https://placehold.co/600x400.png",
-        imageHint: "downward dog illustration",
+        imageHint: "calm yoga illustration",
         videoUrl: "#"
     },
     { 
         name: "רגליים על הקיר (Viparita Karani)", 
         description: "תנוחה פסיבית ומשקמת המקלה על רגליים עייפות ומרגיעה את מערכת העצבים.",
         image: "https://placehold.co/600x400.png",
-        imageHint: "legs up wall illustration",
+        imageHint: "calm yoga illustration",
         videoUrl: "#"
     },
 ];
@@ -53,7 +53,7 @@ export default function YogaPage() {
       <Card className="shadow-xl mb-12">
          <CardContent className="p-0">
             <div className="aspect-video bg-muted rounded-t-lg flex items-center justify-center relative">
-              <img src="https://placehold.co/1280x720.png" alt="Yoga practice" className="w-full h-full object-cover rounded-t-lg" data-ai-hint="yoga illustration" />
+              <img src="https://placehold.co/1280x720.png" alt="Yoga practice" className="w-full h-full object-cover rounded-t-lg" data-ai-hint="calm yoga illustration" />
               <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
                  <Link href="#" aria-label="Play guided practice">
                     <PlayCircle className="h-24 w-24 text-white/80 cursor-pointer hover:text-white hover:scale-105 transition-transform" />

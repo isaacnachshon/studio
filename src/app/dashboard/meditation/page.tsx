@@ -17,7 +17,7 @@ const meditationSessions = [
     icon: Waves,
     audioText: "במדיטציה זו, נתמקד בנשימה שלנו. נשים לב לאוויר שנכנס ויוצא, ונאפשר למחשבות לחלוף מבלי להיאחז בהן. מצאו תנוחה נוחה והתחילו...",
     image: "https://placehold.co/1280x720.png",
-    imageHint: "meditating person illustration"
+    imageHint: "meditation illustration"
   },
   {
     id: "better-sleep",
@@ -27,7 +27,7 @@ const meditationSessions = [
     icon: Moon,
     audioText: "הגיע הזמן לנוח. שחררו את כל מה שהיה היום. נרפה את הגוף, איבר אחר איבר, ונאפשר לעצמנו לשקוע אל תוך שינה שלווה ומרפאת.",
     image: "https://placehold.co/1280x720.png",
-    imageHint: "sleeping peacefully illustration"
+    imageHint: "peaceful sleep illustration"
   },
   {
     id: "body-scan",
