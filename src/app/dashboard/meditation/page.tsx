@@ -63,11 +63,16 @@ const meditationSessions = [
 
 
 export default function MeditationPage() {
+  const [isClient, setIsClient] = useState(false);
   const [selectedSession, setSelectedSession] = useState(meditationSessions[0]);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
   const [currentPlayingId, setCurrentPlayingId] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     if (audioUrl && audioRef.current) {
@@ -102,6 +107,10 @@ export default function MeditationPage() {
       setIsGeneratingAudio(false);
     }
   };
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div className="container mx-auto p-4 md:p-8">

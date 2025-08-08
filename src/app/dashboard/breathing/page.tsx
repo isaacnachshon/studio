@@ -145,6 +145,7 @@ export default function BreathingPage() {
   }, []);
 
   useEffect(() => {
+    if (!isClient) return;
     let timer: NodeJS.Timeout;
     if (isActive) {
       timer = setInterval(() => {
@@ -160,7 +161,7 @@ export default function BreathingPage() {
       }, 1000);
     }
     return () => clearInterval(timer);
-  }, [isActive, currentStepIndex, selectedExercise]);
+  }, [isActive, currentStepIndex, selectedExercise, isClient]);
 
   useEffect(() => {
     if (audioUrl && audioRef.current) {
