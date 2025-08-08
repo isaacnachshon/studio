@@ -206,8 +206,9 @@ export default function BreathingPage() {
               <CardTitle className="font-headline text-3xl">{selectedExercise.title}</CardTitle>
               <p className="text-muted-foreground">עקבו אחר ההוראות כדי להגיע לרגיעה</p>
             </CardHeader>
-            <CardContent className="flex flex-col items-center justify-center gap-8 p-8">
-              <div className="relative w-64 h-64 flex items-center justify-center">
+            <CardContent className="flex flex-col items-center justify-center gap-6 p-8">
+              <p className="text-2xl font-bold font-headline h-16 flex items-center">{currentStep.instruction}</p>
+              <div className="relative w-52 h-52 flex items-center justify-center">
                 <div
                   className={cn(
                     "absolute bg-primary/20 rounded-full transition-transform duration-[2000ms] ease-in-out",
@@ -218,8 +219,7 @@ export default function BreathingPage() {
                   }}
                 />
                 <div className="z-10 text-center">
-                  <p className="text-2xl font-bold font-headline mb-2">{currentStep.instruction}</p>
-                  <p className="text-6xl font-mono font-bold text-primary">{countdown}</p>
+                  <p className="text-7xl font-mono font-bold text-primary">{countdown}</p>
                 </div>
               </div>
               <div className="flex gap-4">
