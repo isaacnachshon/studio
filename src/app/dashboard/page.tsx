@@ -6,16 +6,22 @@ import {
   PersonStanding,
   MessagesSquare,
   HelpCircle,
+  Users,
+  MessageCircle,
+  Circle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { EmergencyButton } from "@/components/emergency-button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 
 const featureCards = [
   {
@@ -37,17 +43,19 @@ const featureCards = [
     icon: PersonStanding,
   },
   {
-    title: "שיחה פתוחה",
-    description: "שתף ותתחבר עם אחרים באופן אנונימי.",
-    href: "/dashboard/chat",
-    icon: MessagesSquare,
-  },
-  {
     title: "כלים לחרדה",
     description: "סיוע ומשאבים להתמודדות.",
     href: "/dashboard/support",
     icon: HelpCircle,
   },
+];
+
+const availableUsers = [
+    { name: "דניאל", avatar: "https://placehold.co/40x40.png" },
+    { name: "איתן", avatar: "https://placehold.co/40x40.png" },
+    { name: "מיכל", avatar: "https://placehold.co/40x40.png" },
+    { name: "אנונימי", avatar: "https://placehold.co/40x40.png" },
+    { name: "רוני", avatar: "https://placehold.co/40x40.png" },
 ];
 
 export default function DashboardPage() {
@@ -57,36 +65,97 @@ export default function DashboardPage() {
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           ברוך השב, יוסי
         </h1>
-        <p className="text-muted-foreground">אנחנו כאן בשבילך. מה תרצה לעשות היום?</p>
+        <p className="text-muted-foreground">אנחנו כאן בשבילך. תמיד יש עם מי לדבר.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-        <div className="lg:col-span-1 flex justify-center items-center h-full">
-          <EmergencyButton />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        {/* Main content - Chat and available users */}
+        <div className="lg:col-span-8 space-y-8">
+            <Card className="hover:shadow-lg hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1">
+                <CardHeader>
+                    <div className="flex items-center gap-4">
+                        <MessagesSquare className="h-8 w-8 text-primary"/>
+                        <div>
+                            <CardTitle className="text-2xl font-headline">שיחה פתוחה</CardTitle>
+                            <CardDescription>הצ'אט המרכזי פעיל עכשיו. אתה מוזמן להצטרף.</CardDescription>
+                        </div>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <div className="bg-muted p-4 rounded-lg h-48 flex flex-col justify-end">
+                        <div className="space-y-3">
+                            <p className="text-sm"><span className="font-semibold">איתן:</span> היי חברים, יום קצת קשה עובר עליי...</p>
+                            <p className="text-sm"><span className="font-semibold text-primary">אתה:</span> היי איתן, אני כאן אם אתה רוצה לדבר.</p>
+                             <p className="text-sm"><span className="font-semibold">דניאל:</span> כולנו פה אחד בשביל השני.</p>
+                        </div>
+                    </div>
+                </CardContent>
+                <CardFooter>
+                    <Button asChild className="w-full">
+                        <Link href="/dashboard/chat">
+                            <MessageCircle className="ml-2 h-5 w-5" />
+                            היכנס לשיחה
+                        </Link>
+                    </Button>
+                </CardFooter>
+            </Card>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline flex items-center gap-2">
+                        <Users className="h-6 w-6 text-primary" />
+                        זמינים לשיחה עכשיו
+                    </CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-wrap gap-4">
+                    {availableUsers.map(user => (
+                        <div key={user.name} className="flex items-center gap-2 flex-col text-center">
+                            <div className="relative">
+                                <Avatar className="h-16 w-16 border-2 border-primary/40">
+                                    <AvatarImage src={user.avatar} data-ai-hint="person face" />
+                                    <AvatarFallback>{user.name.substring(0,2)}</AvatarFallback>
+                                </Avatar>
+                                <Badge className="absolute -bottom-1 -right-1 border-2 border-background bg-green-500 p-0 h-4 w-4">
+                                   <span className="sr-only">Online</span>
+                                </Badge>
+                            </div>
+                            <span className="text-sm font-medium">{user.name}</span>
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
         </div>
 
-        <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {featureCards.map((feature) => (
-            <Card
-              key={feature.title}
-              className="hover:shadow-lg hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1"
-            >
-              <CardHeader className="flex flex-row items-center gap-4 pb-2">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <feature.icon className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle className="text-lg">{feature.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="mb-4">{feature.description}</CardDescription>
-                <Button variant="ghost" asChild className="w-full justify-end text-primary hover:text-primary">
-                  <Link href={feature.href}>
-                    המשך <ArrowLeft className="mr-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
+        {/* Sidebar - Emergency and other features */}
+        <div className="lg:col-span-4 space-y-8">
+            <div className="flex justify-center items-center">
+                <EmergencyButton />
+            </div>
+
+            <div className="space-y-4">
+                <h3 className="text-xl font-bold font-headline text-center lg:text-right">כלים נוספים לתמיכה</h3>
+                 {featureCards.map((feature) => (
+                    <Card
+                    key={feature.title}
+                    className="hover:shadow-lg hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1"
+                    >
+                    <CardHeader className="flex flex-row items-center justify-between p-4">
+                        <div className="flex items-center gap-4">
+                            <div className="p-3 rounded-full bg-primary/10">
+                                <feature.icon className="h-6 w-6 text-primary" />
+                            </div>
+                            <CardTitle className="text-lg">{feature.title}</CardTitle>
+                        </div>
+                         <Button variant="ghost" size="icon" asChild>
+                            <Link href={feature.href}>
+                                <ArrowLeft className="h-5 w-5 text-primary" />
+                            </Link>
+                        </Button>
+                    </CardHeader>
+                    </Card>
+                ))}
+            </div>
         </div>
       </div>
     </div>
