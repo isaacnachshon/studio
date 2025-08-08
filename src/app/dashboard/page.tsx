@@ -9,6 +9,7 @@ import {
   Users,
   MessageCircle,
   Circle,
+  Hash,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -56,6 +57,13 @@ const availableUsers = [
     { name: "מיכל", avatar: "https://placehold.co/40x40.png" },
     { name: "אנונימי", avatar: "https://placehold.co/40x40.png" },
     { name: "רוני", avatar: "https://placehold.co/40x40.png" },
+    { name: "יוסי", avatar: "https://placehold.co/40x40.png" },
+];
+
+const recentConversations = [
+    { title: "ונטילציה אחרי יום קשה", members: 5, href:"/dashboard/chat" },
+    { title: "טיפים לחזרה לשגרה", members: 8, href:"/dashboard/chat" },
+    { title: "מוזיקה שמרגיעה את הנפש", members: 3, href:"/dashboard/chat" },
 ];
 
 export default function DashboardPage() {
@@ -65,26 +73,26 @@ export default function DashboardPage() {
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           ברוך השב, יוסי
         </h1>
-        <p className="text-muted-foreground">אנחנו כאן בשבילך. תמיד יש עם מי לדבר.</p>
+        <p className="text-muted-foreground">שמחים לראות אותך. תמיד יש פה אוזן קשבת.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         {/* Main content - Chat and available users */}
         <div className="lg:col-span-8 space-y-8">
-            <Card className="hover:shadow-lg hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1">
+            <Card className="hover:shadow-lg hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1 bg-gradient-to-br from-card to-primary/5">
                 <CardHeader>
                     <div className="flex items-center gap-4">
                         <MessagesSquare className="h-8 w-8 text-primary"/>
                         <div>
-                            <CardTitle className="text-2xl font-headline">שיחה פתוחה</CardTitle>
-                            <CardDescription>הצ'אט המרכזי פעיל עכשיו. אתה מוזמן להצטרף.</CardDescription>
+                            <CardTitle className="text-2xl font-headline">השיחה הכללית פעילה</CardTitle>
+                            <CardDescription>המרחב המרכזי פתוח לכולם. בואו לדבר, לשתף ולהקשיב.</CardDescription>
                         </div>
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <div className="bg-muted p-4 rounded-lg h-48 flex flex-col justify-end">
-                        <div className="space-y-3">
+                    <div className="bg-muted/70 p-4 rounded-lg h-40 flex flex-col justify-end">
+                        <div className="space-y-3 overflow-hidden">
                             <p className="text-sm"><span className="font-semibold">איתן:</span> היי חברים, יום קצת קשה עובר עליי...</p>
                             <p className="text-sm"><span className="font-semibold text-primary">אתה:</span> היי איתן, אני כאן אם אתה רוצה לדבר.</p>
                              <p className="text-sm"><span className="font-semibold">דניאל:</span> כולנו פה אחד בשביל השני.</p>
@@ -95,7 +103,7 @@ export default function DashboardPage() {
                     <Button asChild className="w-full">
                         <Link href="/dashboard/chat">
                             <MessageCircle className="ml-2 h-5 w-5" />
-                            היכנס לשיחה
+                            הצטרף לשיחה הכללית
                         </Link>
                     </Button>
                 </CardFooter>
@@ -104,13 +112,43 @@ export default function DashboardPage() {
             <Card>
                 <CardHeader>
                     <CardTitle className="font-headline flex items-center gap-2">
+                        <Hash className="h-6 w-6 text-primary" />
+                        שיחות אחרונות
+                    </CardTitle>
+                     <CardDescription>חדרי שיחה פעילים בנושאים שונים.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {recentConversations.map(convo => (
+                        <Link href={convo.href} key={convo.title} className="flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors">
+                            <div>
+                                <p className="font-semibold">{convo.title}</p>
+                                <p className="text-sm text-muted-foreground">{convo.members} משתתפים</p>
+                            </div>
+                            <Button variant="ghost" size="icon">
+                               <ArrowLeft className="h-5 w-5 text-primary" />
+                            </Button>
+                        </Link>
+                    ))}
+                </CardContent>
+            </Card>
+        </div>
+
+        {/* Sidebar - Emergency and other features */}
+        <div className="lg:col-span-4 space-y-8 lg:sticky lg:top-24">
+            <div className="flex justify-center items-center">
+                <EmergencyButton />
+            </div>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline flex items-center gap-2">
                         <Users className="h-6 w-6 text-primary" />
                         זמינים לשיחה עכשיו
                     </CardTitle>
                 </CardHeader>
-                <CardContent className="flex flex-wrap gap-4">
+                <CardContent className="flex flex-wrap gap-4 justify-center">
                     {availableUsers.map(user => (
-                        <div key={user.name} className="flex items-center gap-2 flex-col text-center">
+                        <div key={user.name} className="flex items-center gap-2 flex-col text-center w-20">
                             <div className="relative">
                                 <Avatar className="h-16 w-16 border-2 border-primary/40">
                                     <AvatarImage src={user.avatar} data-ai-hint="person face" />
@@ -120,18 +158,16 @@ export default function DashboardPage() {
                                    <span className="sr-only">Online</span>
                                 </Badge>
                             </div>
-                            <span className="text-sm font-medium">{user.name}</span>
+                            <span className="text-sm font-medium truncate w-full">{user.name}</span>
                         </div>
                     ))}
                 </CardContent>
+                 <CardFooter>
+                    <Button variant="outline" className="w-full">
+                        ראה את כולם
+                    </Button>
+                </CardFooter>
             </Card>
-        </div>
-
-        {/* Sidebar - Emergency and other features */}
-        <div className="lg:col-span-4 space-y-8">
-            <div className="flex justify-center items-center">
-                <EmergencyButton />
-            </div>
 
             <div className="space-y-4">
                 <h3 className="text-xl font-bold font-headline text-center lg:text-right">כלים נוספים לתמיכה</h3>
@@ -145,7 +181,10 @@ export default function DashboardPage() {
                             <div className="p-3 rounded-full bg-primary/10">
                                 <feature.icon className="h-6 w-6 text-primary" />
                             </div>
-                            <CardTitle className="text-lg">{feature.title}</CardTitle>
+                            <div>
+                                <p className="font-semibold">{feature.title}</p>
+                                <p className="text-sm text-muted-foreground">{feature.description}</p>
+                            </div>
                         </div>
                          <Button variant="ghost" size="icon" asChild>
                             <Link href={feature.href}>
