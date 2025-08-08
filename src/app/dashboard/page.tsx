@@ -8,7 +8,6 @@ import {
   HelpCircle,
   Users,
   MessageCircle,
-  Circle,
   Hash,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -60,10 +59,12 @@ const availableUsers = [
     { name: "יוסי", avatar: "https://placehold.co/40x40.png" },
 ];
 
-const recentConversations = [
-    { title: "ונטילציה אחרי יום קשה", members: 5, href:"/dashboard/chat" },
-    { title: "טיפים לחזרה לשגרה", members: 8, href:"/dashboard/chat" },
-    { title: "מוזיקה שמרגיעה את הנפש", members: 3, href:"/dashboard/chat" },
+const ageGroupRooms = [
+    { title: "קבוצת גיל 20-29", members: 7, href:"/dashboard/chat" },
+    { title: "קבוצת גיל 30-39", members: 12, href:"/dashboard/chat" },
+    { title: "קבוצת גיל 40-49", members: 9, href:"/dashboard/chat" },
+    { title: "קבוצת גיל 50-59", members: 5, href:"/dashboard/chat" },
+    { title: "קבוצת גיל 60+", members: 8, href:"/dashboard/chat" },
 ];
 
 export default function DashboardPage() {
@@ -113,16 +114,16 @@ export default function DashboardPage() {
                 <CardHeader>
                     <CardTitle className="font-headline flex items-center gap-2">
                         <Hash className="h-6 w-6 text-primary" />
-                        שיחות אחרונות
+                        חדרי שיחה לפי גיל
                     </CardTitle>
-                     <CardDescription>חדרי שיחה פעילים בנושאים שונים.</CardDescription>
+                     <CardDescription>מצאו חברים עם תחומי עניין דומים בגילכם.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    {recentConversations.map(convo => (
-                        <Link href={convo.href} key={convo.title} className="flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors">
+                    {ageGroupRooms.map(room => (
+                        <Link href={room.href} key={room.title} className="flex items-center justify-between p-3 rounded-lg hover:bg-muted transition-colors">
                             <div>
-                                <p className="font-semibold">{convo.title}</p>
-                                <p className="text-sm text-muted-foreground">{convo.members} משתתפים</p>
+                                <p className="font-semibold">{room.title}</p>
+                                <p className="text-sm text-muted-foreground">{room.members} משתתפים</p>
                             </div>
                             <Button variant="ghost" size="icon">
                                <ArrowLeft className="h-5 w-5 text-primary" />
