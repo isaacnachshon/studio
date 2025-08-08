@@ -51,10 +51,13 @@ export default function ChatPage() {
 
     useEffect(() => {
         if (scrollAreaRef.current) {
-            scrollAreaRef.current.scrollTo({
-                top: scrollAreaRef.current.scrollHeight,
-                behavior: 'smooth'
-            });
+            const scrollElement = scrollAreaRef.current.querySelector('div');
+            if (scrollElement) {
+                scrollElement.scrollTo({
+                    top: scrollElement.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }
         }
     }, [messages]);
 
