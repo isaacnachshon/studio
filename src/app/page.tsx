@@ -42,7 +42,8 @@ export default function LoginPage() {
                     <LogoIcon className="h-12 w-12 text-primary"/>
                 </div>
                 <CardTitle className="font-headline text-3xl">הבית של יהלומי הקרב בישראל</CardTitle>
-                <CardDescription>מקום רגוע ובטוח לחברים, לתמיכה ושיתוף.</CardDescription>
+                <p className="text-2xl font-bold text-primary pt-2">דבר איתי אחי</p>
+                <CardDescription className="pt-2">מקום רגוע ובטוח לחברים, לתמיכה ושיתוף.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4 p-6">
                 <Button asChild size="lg" className="w-full">
