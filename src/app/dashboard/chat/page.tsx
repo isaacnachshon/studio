@@ -73,7 +73,8 @@ export default function ChatPage() {
 
     return (
         <div className="flex flex-col h-[calc(100vh-4rem)] bg-muted/30">
-            <CardHeader className="flex flex-row items-center gap-4 p-4 border-b bg-background/80 backdrop-blur-sm sticky top-16 z-10">
+             <div className="absolute inset-0 bg-[url('https://placehold.co/1920x1080.png')] bg-cover bg-center opacity-10" data-ai-hint="abstract pattern"></div>
+            <CardHeader className="relative flex flex-row items-center gap-4 p-4 border-b bg-background/80 backdrop-blur-sm sticky top-16 z-10">
                 <div className="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10">
                     <MessagesSquare className="h-6 w-6 text-primary"/>
                 </div>
@@ -84,13 +85,13 @@ export default function ChatPage() {
             </CardHeader>
                 
             <ScrollArea className="flex-1" ref={scrollAreaRef}>
-                <div className="p-4 md:p-6 space-y-6">
+                <div className="relative p-4 md:p-6 space-y-6">
                 {messages.map((msg, index) => (
                     <div key={index} className={cn(
                         "flex items-end gap-2 max-w-[80%] md:max-w-[70%]",
                         msg.isMe ? 'ml-auto flex-row-reverse' : 'mr-auto'
                     )}>
-                        <Avatar className="h-8 w-8">
+                        <Avatar className="h-8 w-8 shadow-sm">
                             <AvatarImage src={msg.avatar} data-ai-hint="person face" />
                             <AvatarFallback>{msg.user.substring(0, 2)}</AvatarFallback>
                         </Avatar>
@@ -98,7 +99,7 @@ export default function ChatPage() {
                             "relative p-3 rounded-2xl shadow-md",
                             msg.isMe 
                                 ? 'bg-primary text-primary-foreground rounded-br-none' 
-                                : 'bg-background rounded-bl-none'
+                                : 'bg-card rounded-bl-none'
                         )}>
                              {!msg.isMe && <p className="font-semibold text-sm mb-1 text-primary">{msg.user}</p>}
                             <p className="text-sm">{msg.text}</p>
@@ -112,18 +113,20 @@ export default function ChatPage() {
                 </div>
             </ScrollArea>
             
-            <div className="p-4 border-t bg-background/80 backdrop-blur-sm sticky bottom-0">
+            <div className="relative p-4 border-t bg-background/80 backdrop-blur-sm sticky bottom-0">
                 <div className="relative">
                     <Input 
                         placeholder="כתוב הודעה..." 
-                        className="flex-1 rounded-full py-6 pr-12 pl-4 bg-muted"
+                        className="flex-1 rounded-full py-6 pr-12 pl-4 bg-muted border-transparent focus:border-primary focus:ring-primary"
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
                         onKeyDown={handleKeyDown}
                     />
-                    <Button variant="ghost" size="icon" className="absolute top-1/2 -translate-y-1/2 right-2 text-muted-foreground">
-                        <Smile className="h-6 w-6"/>
-                    </Button>
+                     <div className="absolute top-1/2 -translate-y-1/2 right-2 flex items-center">
+                         <Button variant="ghost" size="icon" className="text-muted-foreground">
+                            <Smile className="h-6 w-6"/>
+                        </Button>
+                    </div>
                     <Button onClick={handleSendMessage} size="icon" className="absolute top-1/2 -translate-y-1/2 left-2 rounded-full w-10 h-10">
                         <Send className="h-5 w-5"/>
                         <span className="sr-only">שלח</span>
@@ -132,4 +135,5 @@ export default function ChatPage() {
             </div>
         </div>
     );
-}
+
+    
