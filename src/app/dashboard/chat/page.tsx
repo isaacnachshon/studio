@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { MessagesSquare, Send } from "lucide-react";
+import { MessagesSquare, Send, Smile } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface Message {
     user: string;
@@ -56,10 +57,10 @@ export default function ChatPage() {
 
     useEffect(() => {
         if (scrollAreaRef.current) {
-            const scrollElement = scrollAreaRef.current.querySelector('div');
-            if (scrollElement) {
-                scrollElement.scrollTo({
-                    top: scrollElement.scrollHeight,
+            const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+            if (viewport) {
+                viewport.scrollTo({
+                    top: viewport.scrollHeight,
                     behavior: 'smooth'
                 });
             }
@@ -71,50 +72,64 @@ export default function ChatPage() {
     }
 
     return (
-        <div className="container mx-auto p-4 md:p-8 flex items-center justify-center min-h-[calc(100vh-8rem)]">
-            <Card className="w-full max-w-4xl h-[70vh] flex flex-col shadow-2xl">
-                <CardHeader className="flex flex-row items-center gap-4">
-                    <MessagesSquare className="h-8 w-8 text-primary"/>
-                    <div>
-                        <CardTitle className="font-headline text-2xl">שיחה פתוחה</CardTitle>
-                        <CardDescription>מרחב בטוח ואנונימי לשיתוף ותמיכה הדדית.</CardDescription>
-                    </div>
-                </CardHeader>
-                <CardContent className="flex-1 flex flex-col p-0">
-                    <ScrollArea className="flex-1 p-6" ref={scrollAreaRef}>
-                        <div className="space-y-6">
-                        {messages.map((msg, index) => (
-                            <div key={index} className={`flex items-end gap-3 ${msg.isMe ? 'flex-row-reverse' : ''}`}>
-                                <Avatar>
-                                    <AvatarImage src={msg.avatar} data-ai-hint="person face" />
-                                    <AvatarFallback>{msg.user.substring(0, 2)}</AvatarFallback>
-                                </Avatar>
-                                <div className={`max-w-xs md:max-w-md p-3 rounded-lg ${msg.isMe ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                                    <p className="font-semibold text-sm">{msg.user}</p>
-                                    <p className="text-sm">{msg.text}</p>
-                                    <p className={`text-xs mt-1 text-right ${msg.isMe ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>{msg.time}</p>
-                                </div>
-                            </div>
-                        ))}
-                        </div>
-                    </ScrollArea>
-                    <div className="p-4 border-t bg-background">
-                        <div className="flex items-center gap-2">
-                            <Input 
-                                placeholder="כתוב הודעה..." 
-                                className="flex-1"
-                                value={inputValue}
-                                onChange={(e) => setInputValue(e.target.value)}
-                                onKeyDown={handleKeyDown}
-                            />
-                            <Button onClick={handleSendMessage}>
-                                <Send className="h-5 w-5"/>
-                                <span className="sr-only">שלח</span>
-                            </Button>
+        <div className="flex flex-col h-[calc(100vh-4rem)] bg-muted/30">
+            <CardHeader className="flex flex-row items-center gap-4 p-4 border-b bg-background/80 backdrop-blur-sm sticky top-16 z-10">
+                <div className="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10">
+                    <MessagesSquare className="h-6 w-6 text-primary"/>
+                </div>
+                <div>
+                    <CardTitle className="font-headline text-xl">שיחה פתוחה</CardTitle>
+                    <CardDescription>מרחב בטוח ואנונימי לשיתוף ותמיכה הדדית.</CardDescription>
+                </div>
+            </CardHeader>
+                
+            <ScrollArea className="flex-1" ref={scrollAreaRef}>
+                <div className="p-4 md:p-6 space-y-6">
+                {messages.map((msg, index) => (
+                    <div key={index} className={cn(
+                        "flex items-end gap-2 max-w-[80%] md:max-w-[70%]",
+                        msg.isMe ? 'ml-auto flex-row-reverse' : 'mr-auto'
+                    )}>
+                        <Avatar className="h-8 w-8">
+                            <AvatarImage src={msg.avatar} data-ai-hint="person face" />
+                            <AvatarFallback>{msg.user.substring(0, 2)}</AvatarFallback>
+                        </Avatar>
+                        <div className={cn(
+                            "relative p-3 rounded-2xl shadow-md",
+                            msg.isMe 
+                                ? 'bg-primary text-primary-foreground rounded-br-none' 
+                                : 'bg-background rounded-bl-none'
+                        )}>
+                             {!msg.isMe && <p className="font-semibold text-sm mb-1 text-primary">{msg.user}</p>}
+                            <p className="text-sm">{msg.text}</p>
+                            <p className={cn(
+                                "text-xs mt-2 text-right",
+                                msg.isMe ? 'text-primary-foreground/70' : 'text-muted-foreground'
+                            )}>{msg.time}</p>
                         </div>
                     </div>
-                </CardContent>
-            </Card>
+                ))}
+                </div>
+            </ScrollArea>
+            
+            <div className="p-4 border-t bg-background/80 backdrop-blur-sm sticky bottom-0">
+                <div className="relative">
+                    <Input 
+                        placeholder="כתוב הודעה..." 
+                        className="flex-1 rounded-full py-6 pr-12 pl-4 bg-muted"
+                        value={inputValue}
+                        onChange={(e) => setInputValue(e.target.value)}
+                        onKeyDown={handleKeyDown}
+                    />
+                    <Button variant="ghost" size="icon" className="absolute top-1/2 -translate-y-1/2 right-2 text-muted-foreground">
+                        <Smile className="h-6 w-6"/>
+                    </Button>
+                    <Button onClick={handleSendMessage} size="icon" className="absolute top-1/2 -translate-y-1/2 left-2 rounded-full w-10 h-10">
+                        <Send className="h-5 w-5"/>
+                        <span className="sr-only">שלח</span>
+                    </Button>
+                </div>
+            </div>
         </div>
     );
 }
