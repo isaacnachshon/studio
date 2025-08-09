@@ -128,22 +128,43 @@ const breathingExercises = [
   },
 ];
 
+type AudioCache = { [key: string]: string };
+
 export default function BreathingPage() {
   const [isClient, setIsClient] = useState(false);
   const [isActive, setIsActive] = useState(false);
   const [selectedExercise, setSelectedExercise] = useState(breathingExercises[0]);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [countdown, setCountdown] = useState(selectedExercise.steps[0].duration);
-  const [audioUrl, setAudioUrl] = useState<string | null>(null);
-  const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
-  const [currentPlayingId, setCurrentPlayingId] = useState<string | null>(null);
   
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const [explanationAudio, setExplanationAudio] = useState({ url: '', isLoading: false, isPlaying: false });
+  const [stepAudio, setStepAudio] = useState({ url: '', isLoading: false });
+
+  const explanationAudioRef = useRef<HTMLAudioElement>(null);
+  const stepAudioRef = useRef<HTMLAudioElement>(null);
+  const audioCacheRef = useRef<AudioCache>({});
+
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
+  const prefetchExerciseAudio = async (exercise: typeof breathingExercises[0]) => {
+    for (const step of exercise.steps) {
+      if (!audioCacheRef.current[step.instruction]) {
+        try {
+          const result = await textToSpeech(step.instruction);
+          if (result.media) {
+            audioCacheRef.current[step.instruction] = result.media;
+          }
+        } catch (error) {
+          console.error("Failed to prefetch audio for:", step.instruction, error);
+        }
+      }
+    }
+  };
+  
+  // Timer effect
   useEffect(() => {
     if (!isClient) return;
     let timer: NodeJS.Timeout;
@@ -153,6 +174,7 @@ export default function BreathingPage() {
           if (prevCountdown > 1) {
             return prevCountdown - 1;
           } else {
+            // Move to next step
             const nextStepIndex = (currentStepIndex + 1) % selectedExercise.steps.length;
             setCurrentStepIndex(nextStepIndex);
             return selectedExercise.steps[nextStepIndex].duration;
@@ -163,37 +185,71 @@ export default function BreathingPage() {
     return () => clearInterval(timer);
   }, [isActive, currentStepIndex, selectedExercise, isClient]);
 
-  useEffect(() => {
-    if (audioUrl && audioRef.current) {
-      audioRef.current.play().catch(e => console.error("Error playing audio:", e));
-    }
-  }, [audioUrl]);
 
-  const handlePlayAudio = async (exerciseId: string, text: string) => {
-    if (currentPlayingId === exerciseId && audioRef.current) {
-      if (!audioRef.current.paused) {
-        audioRef.current.pause();
-        setCurrentPlayingId(null);
-        return;
+  // Audio playback effect for steps
+  useEffect(() => {
+    if (isActive && isClient) {
+      const currentInstruction = selectedExercise.steps[currentStepIndex].instruction;
+      const cachedAudioUrl = audioCacheRef.current[currentInstruction];
+
+      if (cachedAudioUrl) {
+        setStepAudio({ url: cachedAudioUrl, isLoading: false });
       } else {
-        audioRef.current.play().catch(e => console.error("Error playing audio:", e));
-        setCurrentPlayingId(exerciseId);
-        return;
+        setStepAudio(prev => ({ ...prev, isLoading: true }));
+        textToSpeech(currentInstruction).then(result => {
+          if (result.media) {
+            audioCacheRef.current[currentInstruction] = result.media;
+            setStepAudio({ url: result.media, isLoading: false });
+          }
+        }).catch(error => {
+          console.error("Failed to generate step audio", error);
+          setStepAudio(prev => ({ ...prev, isLoading: false }));
+        });
       }
     }
+  }, [isActive, currentStepIndex, selectedExercise, isClient]);
 
-    setCurrentPlayingId(exerciseId);
-    setIsGeneratingAudio(true);
-    setAudioUrl(null);
+  useEffect(() => {
+    if (stepAudio.url && stepAudioRef.current && isActive) {
+      stepAudioRef.current.play().catch(e => console.error("Error playing step audio:", e));
+    }
+  }, [stepAudio.url, isActive]);
+
+
+  // Audio Playback for explanation
+  useEffect(() => {
+    if (explanationAudio.url && explanationAudioRef.current) {
+        explanationAudioRef.current.play().catch(e => console.error("Error playing audio:", e));
+    }
+  }, [explanationAudio.url]);
+
+  const handlePlayExplanationAudio = async (exerciseId: string, text: string) => {
+    const isCurrentlyPlaying = explanationAudio.isPlaying && explanationAudioRef.current && !explanationAudioRef.current.paused;
+
+    if (isCurrentlyPlaying) {
+      explanationAudioRef.current.pause();
+      setExplanationAudio(prev => ({ ...prev, isPlaying: false }));
+      return;
+    }
+    
+    // If it's the same audio and it's paused, just play
+    if (audioCacheRef.current[text] && explanationAudioRef.current) {
+       explanationAudioRef.current.play().catch(e => console.error("Error playing audio:", e));
+       setExplanationAudio(prev => ({ ...prev, isPlaying: true }));
+       return;
+    }
+    
+    setExplanationAudio({ url: '', isLoading: true, isPlaying: true });
+
     try {
       const result = await textToSpeech(text);
       if (result.media) {
-        setAudioUrl(result.media);
+        audioCacheRef.current[text] = result.media;
+        setExplanationAudio({ url: result.media, isLoading: false, isPlaying: true });
       }
     } catch (error) {
       console.error("Failed to generate audio", error);
-    } finally {
-      setIsGeneratingAudio(false);
+      setExplanationAudio({ url: '', isLoading: false, isPlaying: false });
     }
   };
 
@@ -201,21 +257,25 @@ export default function BreathingPage() {
   const handleSelectExercise = (exercise: typeof breathingExercises[0]) => {
     setSelectedExercise(exercise);
     resetExercise(exercise);
+    prefetchExerciseAudio(exercise);
   };
   
   const handleToggle = () => {
     if (!isActive) {
-        if(countdown === 0 || countdown === selectedExercise.steps[currentStepIndex].duration) {
-            resetExercise(selectedExercise);
-        }
-        setIsActive(true);
+      // If paused mid-way, just resume
+      if(countdown > 0 && countdown < selectedExercise.steps[currentStepIndex].duration) {
+         setIsActive(true);
+      } else { // If starting fresh or at the end of a step
+         resetExercise(selectedExercise, false); // Reset logic without hiding active state
+         setIsActive(true);
+      }
     } else {
         setIsActive(false);
     }
   };
 
-  const resetExercise = (exercise = selectedExercise) => {
-    setIsActive(false);
+  const resetExercise = (exercise = selectedExercise, stopActiveState = true) => {
+    if(stopActiveState) setIsActive(false);
     setCurrentStepIndex(0);
     setCountdown(exercise.steps[0].duration);
   };
@@ -228,7 +288,9 @@ export default function BreathingPage() {
 
   return (
     <div className="container mx-auto p-4 md:p-8">
-      {audioUrl && <audio ref={audioRef} src={audioUrl} onEnded={() => setCurrentPlayingId(null)} />}
+      {explanationAudio.url && <audio ref={explanationAudioRef} src={explanationAudio.url} onEnded={() => setExplanationAudio(prev => ({...prev, isPlaying: false}))} />}
+      {stepAudio.url && <audio ref={stepAudioRef} src={stepAudio.url} />}
+      
        <div className="relative text-center mb-10 rounded-lg overflow-hidden">
             <img src="https://placehold.co/1280x300.png" alt="Breathing exercise illustration" className="absolute inset-0 w-full h-full object-cover opacity-30" data-ai-hint="calm breathing illustration" />
             <div className="relative p-8 md:p-12">
@@ -251,7 +313,7 @@ export default function BreathingPage() {
                 <selectedExercise.icon className="h-8 w-8 text-primary" />
               </div>
               <CardTitle className="font-headline text-3xl">{selectedExercise.title}</CardTitle>
-              <p className="text-muted-foreground">עקבו אחר ההוראות כדי להגיע לרגיעה</p>
+              <p className="text-muted-foreground">עקבו אחר ההוראות וההנחיה הקולית</p>
             </CardHeader>
             <CardContent className="flex flex-col items-center justify-center gap-6 p-8">
               <p className="text-2xl font-bold font-headline h-16 flex items-center">{currentStep.instruction}</p>
@@ -291,8 +353,8 @@ export default function BreathingPage() {
             }}>
                 {breathingExercises.map((exercise) => {
                     const Icon = exercise.icon;
-                    const isPlaying = currentPlayingId === exercise.id;
-                    const isLoading = isGeneratingAudio && currentPlayingId === exercise.id;
+                    const isPlaying = explanationAudio.isPlaying;
+                    const isLoading = explanationAudio.isLoading;
                     return (
                         <AccordionItem value={exercise.id} key={exercise.id}>
                         <AccordionTrigger className="text-lg font-semibold hover:no-underline">
@@ -307,13 +369,13 @@ export default function BreathingPage() {
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                onClick={() => handlePlayAudio(exercise.id, exercise.explanation)}
+                                onClick={() => handlePlayExplanationAudio(exercise.id, exercise.explanation)}
                                 disabled={isLoading}
                                 className="shrink-0"
                               >
                                 {isLoading ? (
                                   <LoaderCircle className="h-5 w-5 animate-spin" />
-                                ) : isPlaying && audioRef.current && !audioRef.current.paused ? (
+                                ) : isPlaying ? (
                                     <Pause className="h-5 w-5" />
                                 ) : (
                                   <Volume2 className="h-5 w-5 text-primary" />
@@ -339,3 +401,5 @@ export default function BreathingPage() {
     </div>
   );
 }
+
+    
