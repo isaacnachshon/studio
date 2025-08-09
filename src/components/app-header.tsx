@@ -12,7 +12,8 @@ import {
   MessagesSquare,
   HelpCircle,
   LayoutDashboard,
-  ShieldQuestion
+  ShieldQuestion,
+  Siren,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,6 +28,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { LogoIcon } from "./logo-icon";
+import { EmergencyButton } from "./emergency-button";
 
 const navLinks = [
   { href: "/dashboard", label: "מסך הבית", icon: LayoutDashboard },
@@ -92,6 +94,7 @@ export function AppHeader() {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
+            <EmergencyButton isHeaderButton={true} />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-8 w-8 rounded-full">

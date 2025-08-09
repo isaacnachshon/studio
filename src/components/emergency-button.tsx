@@ -14,8 +14,14 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
-export function EmergencyButton() {
+
+interface EmergencyButtonProps {
+    isHeaderButton?: boolean;
+}
+
+export function EmergencyButton({ isHeaderButton = false }: EmergencyButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { toast } = useToast();
 
@@ -64,15 +70,24 @@ export function EmergencyButton() {
       <AlertDialogTrigger asChild>
         <Button
           variant="destructive"
-          className="w-48 h-48 rounded-full text-2xl flex-col gap-2 shadow-lg hover:shadow-2xl transition-shadow duration-300 animate-pulse"
-          style={{
+          className={cn(
+            "transition-shadow duration-300",
+            isHeaderButton 
+              ? "h-9 w-9 p-0 rounded-full" 
+              : "w-48 h-48 rounded-full text-2xl flex-col gap-2 shadow-lg hover:shadow-2xl animate-pulse"
+          )}
+          style={!isHeaderButton ? {
             animationDuration: '2s',
+            backgroundColor: "hsl(var(--destructive))",
+            color: "hsl(var(--destructive-foreground))",
+          } : {
             backgroundColor: "hsl(var(--destructive))",
             color: "hsl(var(--destructive-foreground))",
           }}
         >
-          <Siren className="h-16 w-16" />
-          <span>כפתור חירום</span>
+          <Siren className={isHeaderButton ? "h-5 w-5" : "h-16 w-16"} />
+          {!isHeaderButton && <span>כפתור חירום</span>}
+          <span className="sr-only">כפתור חירום</span>
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
