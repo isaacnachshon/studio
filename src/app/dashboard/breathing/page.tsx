@@ -186,7 +186,7 @@ export default function BreathingPage() {
   }, [isActive, currentStepIndex, selectedExercise, isClient]);
 
 
-  // Audio playback effect for steps
+  // Audio generation effect for steps
   useEffect(() => {
     if (isActive && isClient) {
       const currentInstruction = selectedExercise.steps[currentStepIndex].instruction;
@@ -209,11 +209,12 @@ export default function BreathingPage() {
     }
   }, [isActive, currentStepIndex, selectedExercise, isClient]);
 
+  // Audio playback effect for steps
   useEffect(() => {
     if (stepAudio.url && stepAudioRef.current && isActive) {
       stepAudioRef.current.play().catch(e => console.error("Error playing step audio:", e));
     }
-  }, [stepAudio.url, isActive]);
+  }, [stepAudio.url, isActive, currentStepIndex]);
 
 
   // Audio Playback for explanation
