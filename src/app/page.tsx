@@ -41,7 +41,7 @@ export default function LoginPage() {
                 <div className="mx-auto bg-primary/10 rounded-full p-3 w-fit mb-4 border border-primary/20">
                     <LogoIcon className="h-12 w-12 text-primary"/>
                 </div>
-                <CardTitle className="font-headline text-3xl">ברוכים הבאים לדבר איתי אחי</CardTitle>
+                <CardTitle className="font-headline text-3xl">הבית של יהלומי הקרב בישראל</CardTitle>
                 <CardDescription>מקום רגוע ובטוח לחברים, לתמיכה ושיתוף.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4 p-6">
